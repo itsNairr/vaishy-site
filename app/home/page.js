@@ -3,11 +3,15 @@ import { useState, useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import animation from "../../lotties/downarrow.json";
-import Lottie from "react-lottie";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration"; // To handle durations easily
 import "./home.css";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+
+const Lottie = dynamic(() => import("lottie-react").then((mod) => mod.Lottie), {
+  ssr: false,
+});
 
 dayjs.extend(duration);
 
@@ -69,15 +73,6 @@ function Page() {
   };
 
   const { years, months, days, hours, minutes, seconds } = calculateTime(count);
-
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData: animation,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-  };
 
   const handleScroll = () => {
     const element = document.getElementById("navscreen");
@@ -157,10 +152,11 @@ function Page() {
           onClick={handleScroll}
         >
           <Lottie
-            options={defaultOptions}
-            height={90}
-            width={90}
-            isClickToPauseDisabled={true} // Disable click to pause
+            src={animation}
+            loop
+            autoplay
+            rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
+            style={{ width: 90, height: 90 }}
           />
         </div>
       </div>

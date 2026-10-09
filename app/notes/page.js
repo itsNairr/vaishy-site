@@ -6,7 +6,9 @@ import Mapbox from "@/components/Mapbox";
 import { IoMdArrowRoundBack } from "react-icons/io";
 import Link from "next/link";
 import MessageBox from "@/components/MessageBox";
-import notes from "@/data/notes.json";
+import notesConfig from "@/lib/notes";
+
+const { heading, subtitle, notes } = notesConfig;
 
 function Page() {
   useEffect(() => {
@@ -26,14 +28,16 @@ function Page() {
           className="text-[75px] text-center font-bold sm:text-[50px] xs:text-[40px]"
           data-aos="zoom-in"
         >
-          Vaishy&apos;s Notes
+          {heading}
         </span>
-        <span className="text-[30px] mt-8 text-center sm:text-[25px] xs:text-[20px]">
-          For whenever she feels a specific way
-        </span>
+        {subtitle && (
+          <span className="text-[30px] mt-8 text-center sm:text-[25px] xs:text-[20px]">
+            {subtitle}
+          </span>
+        )}
         <div className="flex flex-col flex-wrap mt-10">
         {notes.map((note, index) => (
-          <div key={index} data-aos={index % 2 == 0 ? `fade-right` : `fade-left`} >
+          <div key={note.id ?? index}data-aos={index % 2 == 0 ? `fade-right` : `fade-left`} >
         <MessageBox title={note.title} message={note.content}/>
           </div>
         ))}

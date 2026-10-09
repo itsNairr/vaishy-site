@@ -1,13 +1,10 @@
+import notesConfig from "@/lib/notes";
 
 export const metadata = {
-  title: "Gallery",
+  title: notesConfig.pageTitle,
   description: "Coming soon...",
 };
 
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+export default function Layout({ children }) {
+  return children;
 }
